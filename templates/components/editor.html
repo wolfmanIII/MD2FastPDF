@@ -31,7 +31,14 @@
         </div>
         <div class="flex items-center space-x-6 text-xs uppercase tracking-widest font-mono">
             <div id="save-notification" class="text-xs uppercase tracking-widest text-zinc-300"></div>
-            <div class="flex items-center space-x-3"></div>
+            <div class="flex items-center space-x-3">
+                <div id="aegis-relations-toggle-wrap" class="tooltip tooltip-bottom shrink-0" data-tip="Toggle Relations Panel">
+                    <button onclick="aegisRelationsToggleSidebar()"
+                        class="w-6 h-6 flex items-center justify-center rounded-sm hover:bg-(--neon-cyan)/10 transition-colors cursor-pointer border-none bg-transparent">
+                        <i id="aegis-relations-icon" class="fa fa-diagram-project text-(--neon-cyan) text-[11px]"></i>
+                    </button>
+                </div>
+            </div>
             <div class="flex items-center space-x-2 group pl-4 border-l border-white/10">
                 <span class="text-zinc-100 font-bold">ST:</span>
                 <span class="neon-text animate-pulse group-hover:neon-glow transition-all">HYBRID_ACTIVE</span>
@@ -463,6 +470,27 @@
             cm.on("cursorActivity", () => {
                 if (!isFetching) window.clearAegisGhost();
             });
+
+            // AEGIS_RELATIONS_SIDEBAR: Toggle with localStorage persistence
+            (function () {
+                const sidebar = document.getElementById('aegis-entity-relations-sidebar');
+                const icon = document.getElementById('aegis-relations-icon');
+                const COLLAPSED_KEY = 'aegis-relations-collapsed';
+                if (!sidebar) return;
+
+                const apply = (collapsed) => {
+                    sidebar.classList.toggle('collapsed', collapsed);
+                    if (icon) icon.style.opacity = collapsed ? '0.3' : '1';
+                };
+
+                apply(localStorage.getItem(COLLAPSED_KEY) === 'true');
+
+                window.aegisRelationsToggleSidebar = function () {
+                    const collapsed = !sidebar.classList.contains('collapsed');
+                    apply(collapsed);
+                    localStorage.setItem(COLLAPSED_KEY, collapsed ? 'true' : 'false');
+                };
+            })();
 
             // AEGIS_FILETREE: Sidebar toggle with localStorage persistence
             (function () {

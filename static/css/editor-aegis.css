@@ -63,6 +63,12 @@
 #aegis-entity-relations-sidebar {
     width: 220px;
     border-left: 1px solid var(--glass-border, rgba(255,255,255,0.08));
+    transition: width 0.2s ease;
+}
+
+#aegis-entity-relations-sidebar.collapsed {
+    width: 0;
+    border-left: none;
 }
 
 #aegis-filetree-resizer:hover,
@@ -104,7 +110,8 @@
 }
 
 /* Hide filetree toggle in fullscreen — tooltip z-index beats EasyMDE */
-#editor-easymde-root.aegis-fullscreen-active #aegis-filetree-toggle-wrap {
+#editor-easymde-root.aegis-fullscreen-active #aegis-filetree-toggle-wrap,
+#editor-easymde-root.aegis-fullscreen-active #aegis-relations-toggle-wrap {
     display: none !important;
 }
 
