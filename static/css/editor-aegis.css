@@ -32,6 +32,11 @@
 .aegis-editor-header {
     background: rgba(20, 20, 25, 0.8) !important;
     margin-bottom: 0.5rem !important;
+    /* backdrop-filter (glass-panel) makes header and main row separate stacking
+       contexts: without this, the later main row paints over header tooltips
+       regardless of the tooltip's own z-index. */
+    position: relative;
+    z-index: 20;
 }
 
 .aegis-editor-main {
